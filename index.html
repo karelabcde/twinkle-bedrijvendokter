@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Twinkle — Bedrijvendokter Dashboard</title>
+<style>
+  :root {
+    --primary: #0D4F4F;
+    --primary-dark: #0a3e3e;
+    --accent: #B8860B;
+    --bg: #fafaf7;
+    --card: #ffffff;
+    --text: #1a1a1a;
+    --muted: #6b6b6b;
+    --border: #e5e5e0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    min-height: 100vh;
+  }
+  .container { max-width: 980px; margin: 0 auto; padding: 2rem 1.2rem 4rem; }
+
+  header {
+    border-top: 4px solid var(--accent);
+    background: var(--card);
+    padding: 2.2rem 2rem 1.8rem;
+    border-radius: 6px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    margin-bottom: 1.5rem;
+  }
+  .eyebrow {
+    color: var(--accent);
+    font-size: .8rem;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    margin-bottom: .4rem;
+  }
+  header h1 {
+    color: var(--primary);
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: .3rem;
+  }
+  header .lead {
+    color: var(--muted);
+    font-size: 1.05rem;
+    max-width: 640px;
+  }
+
+  .intro-card {
+    background: var(--card);
+    padding: 1.5rem 2rem;
+    border-radius: 6px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    margin-bottom: 1.5rem;
+    border-left: 3px solid var(--accent);
+  }
+  .intro-card h2 {
+    color: var(--primary);
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: .5rem;
+  }
+  .intro-card p { color: var(--text); font-size: .95rem; margin-bottom: .5rem; }
+  .intro-card p:last-child { margin-bottom: 0; }
+
+  .section-title {
+    color: var(--primary);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    margin: 2rem 0 .9rem .3rem;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+
+  .card {
+    background: var(--card);
+    border-radius: 6px;
+    padding: 1.4rem 1.5rem;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    transition: transform .15s, box-shadow .15s;
+    border-top: 3px solid var(--primary);
+    position: relative;
+  }
+  .card.disabled {
+    border-top-color: var(--border);
+    opacity: .65;
+    cursor: default;
+  }
+  .card:not(.disabled):hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.07);
+  }
+  .card-icon {
+    font-size: 1.6rem;
+    margin-bottom: .6rem;
+    color: var(--accent);
+  }
+  .card h3 {
+    color: var(--primary);
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: .35rem;
+  }
+  .card p {
+    color: var(--muted);
+    font-size: .9rem;
+    flex-grow: 1;
+    margin-bottom: .8rem;
+  }
+  .card .cta {
+    color: var(--primary);
+    font-size: .9rem;
+    font-weight: 500;
+  }
+  .card .cta::after {
+    content: " →";
+    color: var(--accent);
+  }
+  .card.disabled .cta { color: var(--muted); }
+  .card.disabled .cta::after { content: " (volgt)"; color: var(--muted); }
+
+  .badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: var(--accent);
+    color: #fff;
+    font-size: .68rem;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: .15rem .45rem;
+    border-radius: 3px;
+  }
+  .badge.muted {
+    background: var(--border);
+    color: var(--muted);
+  }
+
+  footer {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: .85rem;
+    text-align: center;
+  }
+  footer a { color: var(--primary); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  footer .signature {
+    font-style: italic;
+    margin-top: .4rem;
+    color: var(--muted);
+    font-size: .8rem;
+  }
+
+  @media (max-width: 600px) {
+    header { padding: 1.6rem 1.2rem 1.4rem; }
+    header h1 { font-size: 1.5rem; }
+    .container { padding: 1rem .8rem 3rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="eyebrow">Bedrijvendokter • Vertrouwelijk</div>
+    <h1>Project Twinkle</h1>
+    <p class="lead">Persoonlijke werkruimte voor onze samenwerking — vragenlijst, businessplan en alle materialen op één plek.</p>
+  </header>
+
+  <div class="intro-card">
+    <h2>Welkom Eline</h2>
+    <p>Op deze pagina komt alles samen wat we samen opbouwen: jouw input, mijn analyse en de uiteindelijke documenten. Je vindt hier vandaag de intake-vragenlijst.</p>
+    <p>Naarmate het project vordert, voeg ik hier extra kaarten toe: businessplan, websites, financieel plan en communicatie met externe partners. Alles op één plek, altijd up-to-date.</p>
+  </div>
+
+  <div class="section-title">Stap 1 — Intake</div>
+  <div class="grid">
+
+    <a href="vragenlijst.html" class="card">
+      <span class="badge">Te doen</span>
+      <div class="card-icon">📋</div>
+      <h3>Intake-vragenlijst</h3>
+      <p>Vul in wat je vandaag al weet — geen verplichte velden. Hoe meer context, hoe gerichter we kunnen sparren tijdens ons gesprek.</p>
+      <span class="cta">Vragenlijst openen</span>
+    </a>
+
+    <div class="card disabled">
+      <span class="badge muted">Volgt</span>
+      <div class="card-icon">📁</div>
+      <h3>Drive-map</h3>
+      <p>Gedeelde map waar we documenten, foto's en bijlagen verzamelen. Link wordt geactiveerd na ons eerste gesprek.</p>
+      <span class="cta">Drive-link</span>
+    </div>
+
+  </div>
+
+  <div class="section-title">Stap 2 — Analyse &amp; plan</div>
+  <div class="grid">
+
+    <div class="card disabled">
+      <span class="badge muted">Volgt</span>
+      <div class="card-icon">📘</div>
+      <h3>Businessplan</h3>
+      <p>Volledig dossier met markt, concurrentie, financieel, marketing, operationeel en verdienmodel.</p>
+      <span class="cta">Lezen</span>
+    </div>
+
+    <div class="card disabled">
+      <span class="badge muted">Volgt</span>
+      <div class="card-icon">📊</div>
+      <h3>Financieel plan</h3>
+      <p>Cijfers, marges, scenario's en investeringsbehoefte uitgewerkt.</p>
+      <span class="cta">Bekijken</span>
+    </div>
+
+    <div class="card disabled">
+      <span class="badge muted">Volgt</span>
+      <div class="card-icon">🎯</div>
+      <h3>SWOT &amp; strategie</h3>
+      <p>Sterktes, zwaktes, kansen en bedreigingen — met concrete actiepunten.</p>
+      <span class="cta">Bekijken</span>
+    </div>
+
+  </div>
+
+  <div class="section-title">Stap 3 — Uitvoering</div>
+  <div class="grid">
+
+    <div class="card disabled">
+      <span class="badge muted">Volgt</span>
+      <div class="card-icon">🌐</div>
+      <h3>Website &amp; branding</h3>
+      <p>Voorstellen voor huisstijl, website en social media (samen met Walhalla Branding indien gewenst).</p>
+      <span class="cta">Bekijken</span>
+    </div>
+
+    <div class="card disabled">
+      <span class="badge muted">Volgt</span>
+      <div class="card-icon">📅</div>
+      <h3>90-dagen actieplan</h3>
+      <p>Concreet stappenplan met prioriteiten, deadlines en check-in momenten.</p>
+      <span class="cta">Openen</span>
+    </div>
+
+    <div class="card disabled">
+      <span class="badge muted">Volgt</span>
+      <div class="card-icon">✉️</div>
+      <h3>Communicatie</h3>
+      <p>Brieven en mails naar externe partners (boekhouder, notaris, branding bureau, …).</p>
+      <span class="cta">Bekijken</span>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>Vragen of opmerkingen? Stuur gerust een berichtje naar <a href="mailto:info@dokteranseeuw.be">info@dokteranseeuw.be</a></p>
+    <p class="signature">— Dr. Karel Anseeuw • Bedrijvendokter</p>
+  </footer>
+
+</div>
+</body>
+</html>
